@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mbuso Zulu | Data Scientist & ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060910;
+      --surface: #0d1117;
+      --surface2: #161b22;
+      --gold: #f0b429;
+      --gold2: #ffd166;
+      --teal: #06d6a0;
+      --red: #ef233c;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: rgba(240,180,41,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.15s ease;
+      opacity: 0.6;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6,9,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal gold accent line */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 15%;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-left { animation: fadeUp 1s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .name-highlight {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: none;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(240,180,41,0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(240,180,41,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Hero right - stats panel */
+    .hero-right {
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .stats-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .stats-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 60px; height: 3px;
+      background: var(--gold);
+    }
+
+    .stats-label {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .stat-name {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .stat-bar {
+      width: 120px; height: 3px;
+      background: var(--surface2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      animation: barFill 1.5s ease forwards;
+      transform-origin: left;
+    }
+
+    @keyframes barFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .stat-val {
+      font-size: 0.75rem;
+      color: var(--gold);
+      min-width: 35px;
+      text-align: right;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 3rem;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-num {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    /* ABOUT */
+    #about { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .detail-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      background: var(--bg);
+      border-left: 2px solid var(--gold);
+    }
+
+    .detail-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-val {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.4s;
+    }
+
+    .skill-card:hover::after { width: 100%; }
+    .skill-card:hover {
+      border-color: rgba(240,180,41,0.3);
+      transform: translateY(-4px);
+    }
+
+    .skill-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      padding: 0.3rem 0.6rem;
+      background: var(--surface2);
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+    }
+
+    /* PROJECTS */
+    #projects { background: var(--surface); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 40px 40px 0;
+      border-color: transparent var(--gold) transparent transparent;
+      transition: border-width 0.3s;
+    }
+
+    .project-card:hover::before {
+      border-width: 0 60px 60px 0;
+    }
+
+    .project-card:hover {
+      border-color: rgba(240,180,41,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .project-lang {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-metrics {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      font-size: 0.75rem;
+    }
+
+    .metric-val {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+    }
+
+    .project-link {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s;
+    }
+
+    .project-link:hover { gap: 1rem; }
+
+    /* EXPERIENCE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3.5rem 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 9px; height: 9px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .timeline-date {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-company {
+      font-size: 0.8rem;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* EDUCATION */
+    #education { background: var(--surface); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .edu-card:hover {
+      border-color: rgba(240,180,41,0.3);
+      transform: translateY(-3px);
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .edu-year {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .edu-institution {
+      font-size: 0.8rem;
+      color: var(--teal);
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-modules {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: all 0.3s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateX(6px);
+    }
+
+    .contact-link-icon { font-size: 1.1rem; }
+
+    .contact-right {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .contact-right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 60px;
+      background: var(--gold);
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .availability-dot {
+      width: 8px; height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--teal);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .availability-text {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .contact-right p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-right strong {
+      color: var(--text);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-size: 0.9rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { padding: 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .hero-inner, .about-grid, .contact-grid, .edu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">MBZ</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-tag">Available for opportunities</div>
+        <h1>
+          MBUSO
+          <span class="name-highlight">ZULU</span>
+        </h1>
+        <p class="hero-desc">
+          Data Scientist · ML Engineer · Software Developer<br><br>
+          BSc Information Technology graduate building intelligent systems, data pipelines, and ML models that solve real problems. Based in Johannesburg, South Africa.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-gold">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+          <a href="https://github.com/UncleMbudo" target="_blank" class="btn btn-outline">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stats-panel">
+          <div class="stats-label">// Technical Profile</div>
+          <div class="stat-row">
+            <span class="stat-name">Python / Data Science</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar"><div class="stat-bar-fill" style="width:90%"></div></div>
+              <span class="stat-val">90%</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Machine Learning</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar"><div class="stat-bar-fill" style="width:82%"></div></div>
+              <span class="stat-val">82%</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">C++ / Java</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar"><div class="stat-bar-fill" style="width:78%"></div></div>
+              <span class="stat-val">78%</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Data Visualisation</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar"><div class="stat-bar-fill" style="width:85%"></div></div>
+              <span class="stat-val">85%</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Flutter / Mobile</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar"><div class="stat-bar-fill" style="width:72%"></div></div>
+              <span class="stat-val">72%</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Autonomous Systems</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar"><div class="stat-bar-fill" style="width:80%"></div></div>
+              <span class="stat-val">80%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-num">// 01</div>
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a <strong>BSc Information Technology graduate</strong> from Richfield Graduate Institute of Technology with a deep passion for data science, machine learning, and building software that creates real-world impact.
+          </p>
+          <p>
+            Currently working as a <strong>Junior Developer at Adakin Digital</strong>, where I'm building a live Business Intelligence and Data Analytics platform for enterprise clients — covering inventory management, profit forecasting, and order trend analysis using Python and ML pipelines.
+          </p>
+          <p>
+            My portfolio spans <strong>17+ projects</strong> across data science, NLP, fraud detection, autonomous systems, and full-stack development. I believe in learning by building, and every project in my GitHub tells part of that story.
+          </p>
+          <p>
+            Beyond code, I'm a multilingual South African who brings cultural awareness and communication skills to every team I work with.
+          </p>
+        </div>
+        <div class="about-details">
+          <div class="detail-item">
+            <div class="detail-icon">📍</div>
+            <div>
+              <div class="detail-label">Location</div>
+              <div class="detail-val">Germiston, Johannesburg, South Africa</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🎓</div>
+            <div>
+              <div class="detail-label">Education</div>
+              <div class="detail-val">BSc Information Technology — Richfield GTI (Ceremony: June 2026)</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">💼</div>
+            <div>
+              <div class="detail-label">Current Role</div>
+              <div class="detail-val">Junior Developer — Adakin Digital</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🌐</div>
+            <div>
+              <div class="detail-label">Languages</div>
+              <div class="detail-val">IsiZulu · English · Afrikaans · South Sotho</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🚗</div>
+            <div>
+              <div class="detail-label">Driving Licence</div>
+              <div class="detail-val">Code C1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-num">// 02</div>
+        <h2 class="section-title">Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-icon">🤖</div>
+          <div class="skill-card-title">Machine Learning & AI</div>
+          <div class="skill-tags">
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">SVR</span>
+            <span class="tag">K-Means</span>
+            <span class="tag">PCA</span>
+            <span class="tag">NLP</span>
+            <span class="tag">TF-IDF</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">📊</div>
+          <div class="skill-card-title">Data Science & Analytics</div>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Jupyter</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">💻</div>
+          <div class="skill-card-title">Software Development</div>
+          <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">C++</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🤖</div>
+          <div class="skill-card-title">Autonomous Systems</div>
+          <div class="skill-tags">
+            <span class="tag">A* Pathfinding</span>
+            <span class="tag">PID Control</span>
+            <span class="tag">Swarm Intelligence</span>
+            <span class="tag">Robotics</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">☁️</div>
+          <div class="skill-card-title">Cloud & DevOps</div>
+          <div class="skill-tags">
+            <span class="tag">Cloud Computing</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Networks</span>
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🏗️</div>
+          <div class="skill-card-title">Engineering Practices</div>
+          <div class="skill-tags">
+            <span class="tag">OOP</span>
+            <span class="tag">Data Structures</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">Agile/Scrum</span>
+            <span class="tag">Testing</span>
+            <span class="tag">Code Review</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-num">// 03</div>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-lang">Python · NLP · Scikit-learn</div>
+          <div class="project-title">Amazon Reviews Sentiment Analysis</div>
+          <div class="project-desc">Built TF-IDF pipelines for Naive Bayes and Logistic Regression classifiers on 1,177 Amazon product reviews. Text preprocessing, binary sentiment labelling, and model comparison.</div>
+          <div class="project-metrics">
+            <div class="metric"><span class="metric-val">89.0%</span><span class="metric-label">LR Accuracy</span></div>
+            <div class="metric"><span class="metric-val">87.3%</span><span class="metric-label">NB Accuracy</span></div>
+            <div class="metric"><span class="metric-val">1,177</span><span class="metric-label">Reviews</span></div>
+          </div>
+          <a href="https://github.com/UncleMbudo/python-projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-lang">Python · Scikit-learn · Regression</div>
+          <div class="project-title">California Housing — Multi-Model Comparison</div>
+          <div class="project-desc">Compared Linear Regression, SVR, and Random Forest on house value prediction. Feature engineering, R² analysis, and discussion of overfitting and non-linearity trade-offs.</div>
+          <div class="project-metrics">
+            <div class="metric"><span class="metric-val">0.954</span><span class="metric-label">R² (RF)</span></div>
+            <div class="metric"><span class="metric-val">0.637</span><span class="metric-label">R² (LR)</span></div>
+            <div class="metric"><span class="metric-val">3</span><span class="metric-label">Models</span></div>
+          </div>
+          <a href="https://github.com/UncleMbudo/python-projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-lang">Python · Classification · Imbalanced Data</div>
+          <div class="project-title">Credit Card Fraud Detection</div>
+          <div class="project-desc">Binary classification on a highly imbalanced fraud dataset. Applied class imbalance techniques and optimised precision and recall for fraud identification.</div>
+          <div class="project-metrics">
+            <div class="metric"><span class="metric-val">Binary</span><span class="metric-label">Classification</span></div>
+            <div class="metric"><span class="metric-val">Fraud</span><span class="metric-label">Detection</span></div>
+          </div>
+          <a href="https://github.com/UncleMbudo/python-projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-lang">Python · Unsupervised ML</div>
+          <div class="project-title">Customer Segmentation — K-Means</div>
+          <div class="project-desc">Segmented mall customers into distinct behavioural groups using K-Means clustering with elbow method for optimal cluster selection. Visualised segments and derived business insights.</div>
+          <div class="project-metrics">
+            <div class="metric"><span class="metric-val">K-Means</span><span class="metric-label">Algorithm</span></div>
+            <div class="metric"><span class="metric-val">Elbow</span><span class="metric-label">Method</span></div>
+          </div>
+          <a href="https://github.com/UncleMbudo/python-projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-lang">Python · Robotics · Algorithms</div>
+          <div class="project-title">Autonomous Systems Trilogy</div>
+          <div class="project-desc">Three robotics simulations: A* pathfinding for grid navigation, Boids swarm intelligence simulation (separation, alignment, cohesion), and PID circular path tracking controller.</div>
+          <div class="project-metrics">
+            <div class="metric"><span class="metric-val">A*</span><span class="metric-label">Pathfinding</span></div>
+            <div class="metric"><span class="metric-val">Boids</span><span class="metric-label">Simulation</span></div>
+            <div class="metric"><span class="metric-val">PID</span><span class="metric-label">Control</span></div>
+          </div>
+          <a href="https://github.com/UncleMbudo/autonomous-robotics-projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-lang">Python · Sports Analytics</div>
+          <div class="project-title">SA Rowing Split Analysis</div>
+          <div class="project-desc">Real-world sports analytics on South African junior rowing athlete data. Parsed multi-header Excel files, cleaned messy data, and compared first vs last 250m splits with visualisations.</div>
+          <div class="project-metrics">
+            <div class="metric"><span class="metric-val">Real</span><span class="metric-label">SA Data</span></div>
+            <div class="metric"><span class="metric-val">250m</span><span class="metric-label">Split Analysis</span></div>
+          </div>
+          <a href="https://github.com/UncleMbudo/python-projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+      </div>
+
+      <div style="text-align:center; margin-top: 3rem;">
+        <a href="https://github.com/UncleMbudo" target="_blank" class="btn btn-outline">See All 17+ Projects on GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-num">// 04</div>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">Jul 2025 – Present</div>
+          <div class="timeline-role">Junior Developer</div>
+          <div class="timeline-company">Adakin Digital · Johannesburg</div>
+          <ul class="timeline-bullets">
+            <li>Building a live BI & Data Analytics platform for enterprise inventory management and financial tracking</li>
+            <li>Implementing ML models and data pipelines to forecast profit margins and analyse order trends</li>
+            <li>Engineering cross-platform mobile UI with Flutter and Dart</li>
+            <li>Participating in agile sprints, code reviews, and automated testing</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Jul 2025 – Dec 2025</div>
+          <div class="timeline-role">Software Developer</div>
+          <div class="timeline-company">MComm Technologies · Johannesburg</div>
+          <ul class="timeline-bullets">
+            <li>Developed BI platform covering inventory management and financial tracking for enterprise clients</li>
+            <li>Managed cloud server operations and bulk testing protocols for system stability</li>
+            <li>Contributed to backend architecture and cloud infrastructure</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Jan 2021 – Apr 2021</div>
+          <div class="timeline-role">Teacher's Assistant & Resource Centre Manager</div>
+          <div class="timeline-company">Dinwiddie Primary School · Germiston</div>
+          <ul class="timeline-bullets">
+            <li>Managed computer lab scheduling and digital literacy resources for students</li>
+            <li>Provided one-on-one academic support and student progress monitoring</li>
+            <li>Coordinated between students, faculty, and administrative staff</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-num">// 05</div>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-year">2023 – 2025 · Ceremony June 2026</div>
+          <div class="edu-degree">BSc Information Technology</div>
+          <div class="edu-institution">Richfield Graduate Institute of Technology · Bryanston</div>
+          <div class="edu-modules">
+            Machine Learning (77%) · Data Manipulation & Visualisation (80%) · Data Science (78%) · Artificial Intelligence (70%) · Autonomous Systems & Robotics (80%) · Cyber Security (71%) · Cloud Computing · Statistics for Data Science · Work Integrated Learning (79%) · IT Project (80%) · Programming (76–82%)
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-year">2020 – 2022</div>
+          <div class="edu-degree">BSc Computer Science & Mathematics<br><small style="font-size:0.75rem; color: var(--muted)">(Commenced, not completed)</small></div>
+          <div class="edu-institution">North-West University (NWU)</div>
+          <div class="edu-modules">
+            Semester 1: Physics · Mathematics · Statistics · English · Python Programming (CMPG111)<br><br>
+            Semester 2: Applied Mathematics · Mathematics · C++ Programming (CMPG121)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-num">// 06</div>
+        <h2 class="section-title">Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-intro">
+            I'm actively looking for opportunities in data analytics, data science, and ML engineering. If you're building something interesting or have a role that fits my profile, I'd love to hear from you.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:mbusozulu2000@gmail.com" class="contact-link">
+              <span class="contact-link-icon">✉️</span>
+              mbusozulu2000@gmail.com
+            </a>
+            <a href="tel:+27823012701" class="contact-link">
+              <span class="contact-link-icon">📱</span>
+              +27 82 301 2701
+            </a>
+            <a href="https://github.com/UncleMbudo" target="_blank" class="contact-link">
+              <span class="contact-link-icon">💻</span>
+              github.com/UncleMbudo
+            </a>
+            <a href="https://www.linkedin.com/in/mbuso-zulu-247bb7191" target="_blank" class="contact-link">
+              <span class="contact-link-icon">🔗</span>
+              linkedin.com/in/mbuso-zulu-247bb7191
+            </a>
+          </div>
+        </div>
+        <div class="contact-right">
+          <div class="availability">
+            <div class="availability-dot"></div>
+            <div class="availability-text">Available for opportunities</div>
+          </div>
+          <p>
+            <strong>Looking for:</strong> Data Analyst, Junior Data Scientist, ML Engineer, or Junior Software Developer roles in Johannesburg or remote.
+          </p>
+          <p>
+            <strong>What I bring:</strong> A portfolio of 17+ real projects, hands-on industry experience building BI platforms, strong Python and ML skills, and the drive to keep learning every day.
+          </p>
+          <p style="margin-bottom:0">
+            <strong>Graduation ceremony:</strong> June 2026, Richfield GTI.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">MBZ</div>
+    <p>© 2026 Mbuso B. Zulu · Johannesburg, South Africa</p>
+    <p>Built with HTML, CSS & JS</p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 6 + 'px';
+      cursor.style.top = my - 6 + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx - 18 + 'px';
+      ring.style.top = ry - 18 + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(2)';
+        ring.style.transform = 'scale(1.5)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+        ring.style.transform = 'scale(1)';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.skill-card, .project-card, .timeline-item, .edu-card, .detail-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
